@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinPath | Financial Decision Simulator</title>
+    <link rel="stylesheet" href="/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="layout">
+    <aside class="sidebar">
+        <h2 class="brand">FinPath<span>.</span></h2>
+        <p class="side-label">FINANCIAL TOOLS</p>
+
+        <button class="nav active" data-page="dashboard">Dashboard</button>
+        <button class="nav" data-page="budget">Budget Simulator</button>
+        <button class="nav" data-page="investment">Investment Simulator</button>
+        <button class="nav" data-page="emi">Loan & EMI Simulator</button>
+        <button class="nav" data-page="savings">Savings Goal Simulator</button>
+
+        <p class="side-label spaced">BILL MANAGEMENT</p>
+        <button class="nav" data-page="emitracker">EMI Tracker</button>
+        <button class="nav" data-page="utilities">Utility Bills</button>
+
+        <div class="sidebar-bottom">
+            <p>Plan Smart.</p>
+            <p>Simulate Better.</p>
+            <p>Decide Confidently.</p>
+        </div>
+    </aside>
+
+    <main class="main">
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">PERSONAL FINANCE WORKSPACE</p>
+                <h1 id="page-title">Financial Dashboard</h1>
+            </div>
+            <div class="user-chip">FP <span>FinPath User</span></div>
+        </header>
+
+        <section class="page active" id="dashboard">
+            <div class="welcome">
+                <div>
+                    <p class="eyebrow">WELCOME TO FINPATH</p>
+                    <h2>Make informed financial decisions.</h2>
+                    <p>Explore different financial scenarios before making real-life decisions.</p>
+                </div>
+                <div class="welcome-mark">FP</div>
+            </div>
+
+            <div class="stats">
+                <div class="stat-card">
+                    <p>Total Simulations</p>
+                    <h2 id="total-simulations">0</h2>
+                </div>
+                <div class="stat-card">
+                    <p>Budget Simulations</p>
+                    <h2 id="budget-count">0</h2>
+                </div>
+                <div class="stat-card">
+                    <p>Investment Simulations</p>
+                    <h2 id="investment-count">0</h2>
+                </div>
+                <div class="stat-card">
+                    <p>EMI Simulations</p>
+                    <h2 id="emi-count">0</h2>
+                </div>
+            </div>
+
+            <div class="section-heading">
+                <div>
+                    <h2>Explore your financial tools</h2>
+                    <p>Select a simulator to get started.</p>
+                </div>
+            </div>
+
+            <div class="module-grid">
+                <article class="module-card" onclick="showPage('budget')">
+                    <div class="module-icon">01</div>
+                    <h3>Budget Simulator</h3>
+                    <p>Understand your income, expenses and available balance.</p>
+                    <span>Open simulator →</span>
+                </article>
+                <article class="module-card" onclick="showPage('investment')">
+                    <div class="module-icon">02</div>
+                    <h3>Investment Simulator</h3>
+                    <p>Estimate potential investment growth over time.</p>
+                    <span>Open simulator →</span>
+                </article>
+                <article class="module-card" onclick="showPage('emi')">
+                    <div class="module-icon">03</div>
+                    <h3>Loan & EMI Simulator</h3>
+                    <p>Understand monthly payments and total interest.</p>
+                    <span>Open simulator →</span>
+                </article>
+                <article class="module-card" onclick="showPage('savings')">
+                    <div class="module-icon">04</div>
+                    <h3>Savings Goal Simulator</h3>
+                    <p>Calculate how long it may take to reach your goal.</p>
+                    <span>Open simulator →</span>
+                </article>
+                <article class="module-card" onclick="showPage('emitracker')">
+                    <div class="module-icon">05</div>
+                    <h3>EMI Tracker</h3>
+                    <p>Track running EMIs, remaining installments and due dates.</p>
+                    <span>Open tracker →</span>
+                </article>
+                <article class="module-card" onclick="showPage('utilities')">
+                    <div class="module-icon">06</div>
+                    <h3>Utility Bills</h3>
+                    <p>Manage electricity, water, internet and gas bills.</p>
+                    <span>Open bills →</span>
+                </article>
+            </div>
+
+            <div class="panel">
+                <h3>Recent Activity</h3>
+                <div id="recent-activity" class="activity-list">
+                    No simulations yet. Try one of the tools above.
+                </div>
+            </div>
+        </section>
+
+        <section class="page" id="budget">
+            <div class="intro">
+                <p class="eyebrow">MODULE 01</p>
+                <h2>Budget Simulator</h2>
+                <p>Calculate your monthly financial position.</p>
+            </div>
+            <div class="simulator">
+                <div class="panel">
+                    <h3>Enter your monthly details</h3>
+                    <form id="budget-form">
+                        <label>Monthly Income (₹)</label>
+                        <input id="budget-income" type="number" min="1" step="0.01" placeholder="e.g. 35000" required>
+                        <label>Monthly Expenses (₹)</label>
+                        <input id="budget-expenses" type="number" min="0" step="0.01" placeholder="e.g. 22000" required>
+                        <button class="primary" type="submit">Calculate Budget</button>
+                    </form>
+                </div>
+                <div class="panel result-panel">
+                    <h3>Budget Results</h3>
+                    <div id="budget-result" class="result-placeholder">Your results will appear here.</div>
+                    <canvas id="budget-chart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <section class="page" id="investment">
+            <div class="intro">
+                <p class="eyebrow">MODULE 02</p>
+                <h2>Investment Simulator</h2>
+                <p>Estimate the future value of a one-time investment using annual compounding.</p>
+            </div>
+            <div class="simulator">
+                <div class="panel">
+                    <h3>Investment details</h3>
+                    <form id="investment-form">
+                        <label>Initial Investment (₹)</label>
+                        <input id="investment-amount" type="number" min="1" placeholder="e.g. 10000" required>
+                        <label>Expected Annual Return (%)</label>
+                        <input id="investment-rate" type="number" min="0" max="100" step="0.1" placeholder="e.g. 8" required>
+                        <label>Investment Period (Years)</label>
+                        <input id="investment-years" type="number" min="1" max="100" placeholder="e.g. 5" required>
+                        <button class="primary" type="submit">Simulate Investment</button>
+                    </form>
+                </div>
+                <div class="panel result-panel">
+                    <h3>Investment Projection</h3>
+                    <div id="investment-result" class="result-placeholder">Your projection will appear here.</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="page" id="emi">
+            <div class="intro">
+                <p class="eyebrow">MODULE 03</p>
+                <h2>Loan & EMI Simulator</h2>
+                <p>Understand the monthly cost and total repayment of a loan.</p>
+            </div>
+            <div class="simulator">
+                <div class="panel">
+                    <h3>Loan details</h3>
+                    <form id="emi-form">
+                        <label>Loan Amount (₹)</label>
+                        <input id="loan-principal" type="number" min="1" placeholder="e.g. 500000" required>
+                        <label>Annual Interest Rate (%)</label>
+                        <input id="loan-rate" type="number" min="0" max="100" step="0.1" placeholder="e.g. 9" required>
+                        <label>Loan Tenure (Months)</label>
+                        <input id="loan-months" type="number" min="1" max="600" placeholder="e.g. 60" required>
+                        <button class="primary" type="submit">Calculate EMI</button>
+                    </form>
+                </div>
+                <div class="panel result-panel">
+                    <h3>Loan Breakdown</h3>
+                    <div id="emi-result" class="result-placeholder">Your EMI will appear here.</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="page" id="savings">
+            <div class="intro">
+                <p class="eyebrow">MODULE 04</p>
+                <h2>Savings Goal Simulator</h2>
+                <p>Plan a path towards your financial target.</p>
+            </div>
+            <div class="simulator">
+                <div class="panel">
+                    <h3>Your savings plan</h3>
+                    <form id="savings-form">
+                        <label>Savings Target (₹)</label>
+                        <input id="savings-target" type="number" min="1" placeholder="e.g. 100000" required>
+                        <label>Current Savings (₹)</label>
+                        <input id="savings-current" type="number" min="0" value="0" required>
+                        <label>Monthly Savings (₹)</label>
+                        <input id="savings-monthly" type="number" min="1" placeholder="e.g. 5000" required>
+                        <button class="primary" type="submit">Calculate Goal</button>
+                    </form>
+                </div>
+                <div class="panel result-panel">
+                    <h3>Savings Projection</h3>
+                    <div id="savings-result" class="result-placeholder">Your savings timeline will appear here.</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="page" id="emitracker">
+            <div class="intro">
+                <p class="eyebrow">MODULE 05</p>
+                <h2>EMI Tracker</h2>
+                <p>Add your EMIs and keep track of remaining installments and due dates.</p>
+            </div>
+
+            <div class="stats">
+                <div class="stat-card"><p>Total EMI Amount (per month)</p><h2 id="et-total">₹0.00</h2></div>
+                <div class="stat-card"><p>Total Remaining to Pay</p><h2 id="et-remaining">₹0.00</h2></div>
+                <div class="stat-card"><p>Active EMIs</p><h2 id="et-count">0</h2></div>
+                <div class="stat-card"><p>Next EMI Due</p><h2 id="et-next" class="small-value">-</h2></div>
+            </div>
+
+            <div class="panel">
+                <h3 id="et-form-title">Add EMI</h3>
+                <form id="et-form">
+                    <input type="hidden" id="et-id">
+                    <div class="form-grid">
+                        <div><label>EMI Name</label><input id="et-name" type="text" placeholder="e.g. Laptop EMI" required></div>
+                        <div><label>Monthly Amount (₹)</label><input id="et-amount" type="number" min="1" step="0.01" placeholder="e.g. 4500" required></div>
+                        <div><label>Total Installments</label><input id="et-total-inst" type="number" min="1" max="600" placeholder="e.g. 12" required></div>
+                        <div><label>Paid Installments</label><input id="et-paid-inst" type="number" min="0" value="0" required></div>
+                        <div><label>Due Day of Month (1 to 28)</label><input id="et-due-day" type="number" min="1" max="28" placeholder="e.g. 5" required></div>
+                    </div>
+                    <div class="form-buttons">
+                        <button class="primary inline" id="et-submit" type="submit">Add EMI</button>
+                        <button class="secondary hidden" id="et-cancel" type="button">Cancel</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="panel">
+                <h3>EMI Due Dates and Remaining Installments</h3>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr><th>EMI</th><th>Monthly amount</th><th>Remaining installments</th><th>Next due date</th><th></th></tr>
+                        </thead>
+                        <tbody id="et-body"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section class="page" id="utilities">
+            <div class="intro">
+                <p class="eyebrow">MODULE 06</p>
+                <h2>Utility Bills</h2>
+                <p>Keep the amount, due day and payment status of your monthly bills.</p>
+            </div>
+
+            <div class="stats">
+                <div class="stat-card"><p>Total Monthly Bills</p><h2 id="ut-total">₹0.00</h2></div>
+                <div class="stat-card"><p>Amount Still Unpaid</p><h2 id="ut-unpaid">₹0.00</h2></div>
+                <div class="stat-card"><p>Bills Paid This Month</p><h2 id="ut-paid">0 of 4</h2></div>
+            </div>
+
+            <div class="util-grid" id="ut-grid"></div>
+        </section>
+
+        <footer>FinPath · Financial Decision Simulator · Educational use only</footer>
+    </main>
+</div>
+
+<script src="/script.js"></script>
+</body>
+</html>
